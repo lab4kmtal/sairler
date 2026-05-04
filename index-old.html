@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edebiyatın Kalbi Diyarbakır'dır.</title>
+ <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap');
+    
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        body, html { 
+            height: 100%; width: 100%; 
+            font-family: 'Playfair Display', serif; 
+            background: #000; color: #fff; overflow: hidden; 
+        }
+
+        /* TÜBİTAK YAZI NEON EFEKTİ */
+        #p-tubitak h1 {
+            text-shadow: 0 0 7px #e60f0f, 0 0 10px #e22929, 0 0 21px #0c0c0c, 0 0 42px rgb(255, 255, 255), 0 0 82px rgb(236, 236, 236), 0 0 92px #0ff, 0 0 102px #0ff, 0 0 151px #0ff;
+        }
+        #p-tubitak p, #p-tubitak .tanitim-text {
+            text-shadow: 0 0 5px #f72e2e, 0 0 10px rgb(243, 41, 41), 0 0 20px rgb(241, 241, 241);
+        }
+
+        .credits {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid #d4af37;
+            padding: 12px; text-align: center;
+            font-family: 'Cinzel', serif; font-size: 1rem;
+            color: #d4af37; z-index: 9999; letter-spacing: 3px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        #rainContainer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; 
+            z-index: 50;
+        }
+        .book {
+            position: absolute; 
+            color: rgba(214, 175, 55, 0.6);
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4));
+            user-select: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .page {
+            display: none; height: 100vh; width: 100vw;
+            padding: 80px 40px 40px 40px; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; position: relative; 
+            z-index: 100;
+            background: transparent;
+        }
+
+        .bg-gradient {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0505 0%, #000 100%);
+            z-index: 1;
+        }
+
+        .active { display: flex; animation: slideUp 0.8s forwards; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { color: #d4af37; font-family: 'Cinzel', serif; font-size: 3.5rem; margin-bottom: 20px; text-shadow: 0 0 15px rgba(212,175,55,0.5); }
+        
+        .btn {
+            background: linear-gradient(135deg, #d4af37, #b8860b); color: #000; border: none;
+            padding: 15px 30px; font-weight: bold; cursor: pointer; border-radius: 4px;
+            margin: 8px; font-size: 1rem; text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            position: relative; z-index: 101;
+        }
+        .btn:hover { background: #fff; transform: scale(1.05); box-shadow: 0 0 25px #d4af37; }
+
+        .grid-box {
+            display: grid; grid-template-columns: repeat(5, 1fr); 
+            gap: 15px; width: 90%; margin-bottom: 30px;
+            background: rgba(212, 175, 55, 0.08); padding: 25px; border: 1px solid #d4af37;
+            backdrop-filter: blur(4px);
+        }
+
+        .media-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 60%; margin: 10px 0; }
+        .media-card { background: rgba(17, 17, 17, 0.9); border: 1px solid #d4af37; padding: 15px; border-radius: 10px; }
+        .media-element { width: 100%; height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 5px; }
+        .media-element img, .media-element video { width: 100%; height: 100%; object-fit: cover; }
+
+        .info-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 95%; margin-bottom: 20px; }
+        .info-card { background: rgba(17, 17, 17, 0.9); border: 1px solid #d4af37; padding: 15px; border-radius: 10px; color: #fff; min-height: 120px; }
+        .info-card h3 { color: #d4af37; margin-bottom: 10px; font-size: 1.1rem; }
+
+        .diyar-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 60%; margin-bottom: 25px; }
+        .diyar-gallery img { width: 100%; height: 180px; object-fit: cover; border: 2px solid #d4af37; border-radius: 10px; }
+        .tanitim-text { max-width: 800px; font-size: 1.2rem; line-height: 1.6; background: rgba(212,175,55,0.15); padding: 20px; border-radius: 10px; backdrop-filter: blur(5px); }
+
+        #timer { font-size: 4rem; color: #ff3333; font-weight: bold; margin-bottom: 15px; }
+        .ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 650px; }
+
+        .thanks-box {
+            border: 2px solid #d4af37; padding: 60px; border-radius: 30px;
+            background: rgba(15,0,0,0.9); max-width: 900px; box-shadow: 0 0 60px #d4af37;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="credits">HAZIRLAYANLAR: Asmin Nisa Tulay, Gülizar Şanlı</div>
+    <div id="rainContainer"></div>
+
+    <div id="p-tubitak" class="page active">
+        <h1 style="color: #d4af37; font-size: 4rem;">TÜBİTAK ARAŞTIRMA PROJESİ</h1>
+        <p style="font-size: 1.8rem; margin-bottom: 40px; color: #eee; font-style: italic;">"Edebiyatın Kalbi Diyarbakır"</p>
+        <div class="tanitim-text" style="margin-bottom: 40px;">
+            Diyarbakır'ın kültürel mirasını ve kadim edebiyatını dijital bir hafıza ile gelecek nesillere aktarmayı amaçlayan araştırma projemize hoş geldiniz.
+        </div>
+        <button class="btn" onclick="goTo('p-intro')">Projeyi İncele</button>
+    </div>
+
+    <div id="p-intro" class="page">
+      <H4>  <p style="letter-spacing: 12px; color: #745f1a;">EDEBİYATIN KALBİ DİYARBAKIR'DIR</p> </H4>
+        <h1 style="font-size: 5rem;">HOŞ GELDİNİZ</h1>
+        <button class="btn" onclick="goTo('p-menu')">Sunumu Başlat</button>
+    </div>
+
+    <div id="p-menu" class="page">
+        <h2 style="color:#d4af37; margin-bottom:10px;">KADİM YAZARLAR</h2>
+        <div class="grid-box">
+            <button class="btn" onclick="showX('Ziya Gökalp', 'ziyagokalp.png','ziyagokalp.mp4', ' 1876 yılında Diyarbakırda doğan Ziya Gökalp Türk Milliyetçiliğinin babası olarak bilinmektedir. Ziya Gökalp Türk yazar şair toplum bilimci ve siyasetçidir. Bir dönem Türkiye Büyük Millet Meclisinde milletvekilliği de yapan kişidir.', 'kızıl Elma, Türkçülüğün Esasları, Altın Destan, Yeni Hayat, Limni ve Malta Mektupları, Türk Medeniyet Tarihi, Hars ve Medeniyet, Üç Cereyan, Türkleşmek, İslamlaşmak ve Muasırlaşmak, Kürt Aşiretleri Hakkında Sosyolojik Tetkikler.', 'Vatan ne Türkiye\'dir Türklere ne Türkistan...')"> Ziya Gökalp </button>
+            <button class="btn" onclick="showX('Mıgırdıç Margosyan','migirdic.png','migirdicmargosyan.mp4', '23 Aralık 1938de Diyarbakırın ünlü Hançepek Mahallesinde (Gâvur Mahallesi) doğdu. Eğitimini Süleyman Nazif İlkokulu Ziya Gökalp Ortaokulu daha sonra İstanbuldaki Bezciyan Ortaokulu ve Getronagan Lisesinde sürdürdü. İstanbul Üniversitesi Edebiyat Fakültesi Felsefe Bölümünü bitirdi. Aras Yayıncılıkın kurucularından Türkiye Ermenisi öğretmen, yazar ve gazetecidir.', 'Gâvur Mahallesi, Söyle Margos Nerelisen?, Mer Ayt Goğmeri (Bizim O Yöreler), Biletimiz İstanbula Kesildi, Dikrisi Aperen (Dicle Kıyılarından), Tespih Taneleri, Zurna, Çengelli İğne, Kürdan, Tanrının Seyir Defteri.', 'Edebiyat bir yaşam biçimidir.')">Mıgırdıç Margosyan</button>
+            <button class="btn" onclick="showX('Adnan Binyazar ','adnanbinyazar.png','adnanbinyazar.mp4', '1934te Diyarbakırda doğdu. Dicle Köy Enstitüsü ve Ankara Gazi Eğitim Enstitüsü Edebiyat Bölümünde okudu. Türk Tarih ve Türk Dil kurumlarında görevler üstlendi. Kültür Bakanlığında daire başkanlığı yaptı.', 'Kerem İle Aslı, Dede Korkut, Şairin Kedisi , Masalını Yitiren Dev, Atatürk Anlatıyor, Bozkır Aydınlığında Aşk, Günışığına Yolculuk-Kaçış, Günışığına Yolculuk-Varış, Günışığına Yolculuk-Okul Yılları, kızıl Saçlı Kontes.', 'Aşk, kainatın özüdür.')">Adnan Binyazar</button>
+            <button class="btn" onclick="showX('Suzan Samancı','suzansamanci.png','suzansamanci.mp4', 'Suzan Samancı, 20 Eylül 1962’de Diyarbakır’da doğmuş, şiirle edebiyata adım atmış ve profesyonel yazarlığı meslek edinmiş Kürt asıllı Türk yazardır. 1979 Diyarbakır Lisesi mezunu olan Samancı, eserlerinde bölgenin zorlu yaşam koşullarını ve toplumsal sorunları ele alarak eril zihniyete karşı duruşuyla tanınır. Edebiyat kariyerine 1985-1987 yılları arasında Sanat Olayı dergisinde yayımlanan şiirleriyle başlamıştır. ', 'Eriyip Gidiyor Gece, Reçine Kokuyordu Hêlîn, Kıraç Dağlar Kar Tuttu, Suskunun Gölgesinde,Korkunun Irmağında.', 'İlim, kalbin nurudur.')">Suzan Samancı</button>
+            <button class="btn" onclick="showX('Esma Ocak','esmaocak.png','esma.mp4', '5 Haziran 1928’de Diyarbakır’da doğmuş, 24 Mayıs 2011’de vefat etmiştir. Küçük yaşlardan itibaren edebiyatla ilgilenmiş ve edebiyatı yaşamının vazgeçilmez bir parçası haline getirmiştir. 1950’li yıllarda eşiyle birlikte Kazancı köyüne yerleşmiş ve burada yaşadığı deneyimler, edebi yeteneğini geliştirmiştir.', 'Berdel, Kervan Servan, Kadınlar Mektebi, Kırlar Dağının Düzü, Surlu Kentin Sır Suyu, Kuyudaki Ses, Sara Sara, İçerdeki Avcı, Bir Filozofun Özel Yaşamı Ziya Gökalp, Duvar İçindeki Diyar, Münire, Muş Gürcüsü Destanı.', 'Hikayelerimiz toprağımızdır.')">Esma Ocak</button>
+        </div>
+
+        <h2 style="color:#d4af37; margin-bottom:10px;">ÖLÜMSÜZ ŞAİRLER</h2>
+        <div class="grid-box">
+            <button class="btn" onclick="showX('Cahit Sıtkı','cahitsitki.png','cahitsitki.mp4', '1910 yılında Diyarbakırda dünyaya gelen Cahit Sıtkı Tarancı, Türk şiirinin en özel isimlerinden biridir. İlkokul eğitimini Diyarbakırda tamamladıktan sonra, ortaokul ve liseyi İstanbuldaki Saint Joseph ve Galatasaray Lisesinde okudu. Çocukluğundan itibaren edebiyata büyük bir ilgi duyan Cahit Sıtkı Tarancı, özellikle Fransız şiirinden etkilenerek yazmaya başladı. Üniversite eğitimine Mülkiye Mektebinde devam etti, ardından öğrenimini Pariste sürdürmek istedi ancak İkinci Dünya Savaşı nedeniyle Türkiyeye dönmek zorunda kaldı.', 'Otuz Beş Yaş,Ömrümde Sükût, Düşten Güzel, Sonrası, Bütün Şiirleri, Yağmurdan Sonra Güneş, Desem Ki, Ben Ölecek Adam Değilim, Memleket İsterim, Aşk Masalı, Affet Bizi Lamba, İnsanoğlu, Karasevda, Her Gece Mi Bu Uykusuzluk?, Son Gece, Şubat Günü, Yalan Dünya, Yaşım İlerledikçe, Yalnızlık Macerası.', 'Yaş otuz beş! yolun yarısı eder.')">Cahit Sıtkı</button>
+            <button class="btn" onclick="showX('Ahmed Arif','ahmedarif.png','ahmetarif.mp4', 'Ahmet Arif (1927-1991), Diyarbakır doğumlu, toplumcu gerçekçi Türk şair ve gazetecidir. Hasretinden Prangalar Eskittim adlı tek şiir kitabı ile edebiyatımızda derin izler bırakmıştır. Anadolu insanının sevdasını, acısını ve direnişini özgün bir dille anlatan şair, siyasi görüşleri nedeniyle hayatı boyunca tutuklamalar ve sürgünlerle mücadele etmiştir. ', 'Hasretinden Prangalar Eskittim, Ay Karanlık, Bu Zindan Bu Kırgın Bu Can Pazarı, Leylim Leylim, Otuz Üç Kurşun, Diyarbekir Kalesinden notlar ve Adiloş Bebenin Ninnisi, Yalnız Değiliz, Unutamadığım, Sevdan Beni, Suskun, Akşam Erken İner Mahpushaneye, Karanfil Sokağı.', 'Seni anlatabilmek seni...')">Ahmed Arif</button>
+            <button class="btn" onclick="showX('Sezai Karakoç','sezaikarakoc.png','sezai.mp4', '. 22 Ocak 1933te Diyarbakırın Ergani ilçesinde doğmuş, 16 Kasım 2021de İstanbulda vefat etmiştir. Ankara Üniversitesi Siyasal Bilgiler Fakültesi mezunudur. İkinci Yeni akımının önde gelen isimlerinden biri olan Karakoç, İslam medeniyeti temelli (Diriliş) düşüncesini savunmuş, Diriliş Dergisini çıkarmış ve Diriliş Partisini kurmuştur.', 'Mona Roza, Diriliş, Hızırla Kırk Saat, Zamana Adanmış Sözler, Leylâ ile Mecnun, Alınyazısı Saati, Ateş Dansı, Tahanın Kitabı, Gül Muştusu, Ayinler/Çeşmeler.', 'Gül muştusu...')">Sezai Karakoç</button>
+            <button class="btn" onclick="showX('Süleyman Nazif','suleymannazif.png','suleymannazif.mp4', ' (1870-1927), Diyarbakır doğumlu önemli bir Türk şair, yazar ve bürokrattır. Namık Kemal’den etkilenen vatansever üslubuyla tanınır. Servet-i Fünûn döneminde eserler vermiş, İstanbulun işgaline karşı yazdığı (Kara Bir Gün) makalesiyle büyük yankı uyandırmıştır. Hayatı boyunca çeşitli devlet görevlerinde bulunmuş, Malta sürgünü yaşamış ve 4 Ocak 1927de İstanbulda vefat etmiştir.', 'Malta Geceleri, Kara Bir Gün', 'Kara Bir Gün...')">Süleyman Nazif</button>
+            <button class="btn" onclick="showX('Orhan Asena','orhanasena.png','orhanasena.mp4', '7 Ocak 1922de Diyarbakırda doğmuş çocuk hastalıkları uzmanı hekim, şair ve 1950 sonrası Türk tiyatrosunun en önemli oyun yazarlarından biridir. Türk tiyatrosunun Shakespeare(i) olarak anılan Asena, özellikle tarihi konuları işlediği oyunlarıyla tanınır. 1998de Devlet Sanatçısı unvanını alan yazar, 15 Şubat 2001de Ankarada vefat etmiştir. ', 'Şiirleri', 'Her sokağı bir şiirdir.')">Orhan Asena </button>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button class="btn" style="background:#333; color:#fff" onclick="goTo('p-diyar')">Diyarbakırı Tanı</button>
+            <button class="btn" style="background:#fff" onclick="startQuiz()">Yarışma</button>
+            <button class="btn" style="background:#900; color:#fff" onclick="goTo('p-thanks')">Sunumu Kapat</button>
+        </div>
+    </div>
+
+    <div id="p-detail" class="page">
+        <h1 id="x-name" style="margin-bottom:10px;">İsim</h1>
+        <div class="media-row">
+            <div class="media-card"><h3>Görsel</h3><div class="media-element"><img id="x-img" src=""></div></div>
+            <div class="media-card"><h3>Video</h3><div class="media-element"><video id="x-video" controls src=""></video></div></div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-card"><h3>Yazarın Hayatı</h3><p id="x-hayat"></p></div>
+            <div class="info-card"><h3>Eserleri</h3><p id="x-eser"></p></div>
+            <div class="info-card"><h3>Şiir / Söz</h3><p id="x-siir"></p></div>
+        </div>
+
+        <button class="btn" onclick="goTo('p-menu')">Anasayfa'ya DÖN</button>
+    </div>
+
+    <div id="p-diyar" class="page">
+        <h1>KADİM DİYARBAKIR</h1>
+        <div class="diyar-gallery">
+            <img src="ulucami.png" alt="Ulu Cami">
+            <img src="surlar.png" alt="Surlar">
+            <img src="hevselbahçeleri.png" alt="Hevsel">
+            <img src="ongözlü.png" alt="On Gözlü Köprü">
+        </div>
+        <div class="tanitim-text">
+            Diyarbakır, 33 medeniyetin izini taşıyan, tarihin taşlarla yazıldığı bir şehirdir. Surlarından Dicle’ye uzanan bu topraklar, Anadolu’nun en eski yerleşim yerlerinden biridir.
+        </div>
+        <button class="btn" onclick="goTo('p-menu')" style="margin-top: 20px;">GERİ DÖN</button>
+    </div>
+
+    <div id="p-quiz" class="page">
+        <div id="timer">15</div>
+        <h2 id="q-text">Soru Hazırlanıyor...</h2>
+        <div id="q-area" class="ans-grid"></div>
+        <button class="btn" style="margin-top:40px; background:#400; color:#fff" onclick="goTo('p-menu')">Anasayfaya Dön</button>
+    </div>
+
+    <div id="p-thanks" class="page">
+        <div class="thanks-box">
+            <h1 style="letter-spacing: 10px;">TEŞEKKÜRLER</h1>
+            <p style="font-size: 1.6rem; font-style: italic; line-height: 1.8; margin: 30px 0; color: #eee;">
+                "Bu kadim topraklarda, surların gölgesinde ve Dicle’nin sesinde bizimle yolculuğa çıktığınız için teşekkür ederiz. 
+                Ziya Gökalp’in fikirlerinden, Ahmed Arif’in hasretinden ve Cahit Sıtkı’nın dizelerinden geçtik. 
+                Diyarbakır sadece bir şehir değil, bir hafızadır."
+            </p>
+            <p style="font-style: italic; font-size: 2rem; color: #d4af37;">"Diyarbakır, anlatılmaz yaşanır; okunmaz, hissedilir."</p>
+            <div id="f-score" style="font-size: 1.5rem; color: #d4af37; margin-bottom: 20px;"></div>
+            <button class="btn" onclick="location.reload()" style="margin-top: 30px;">Sunumu Kapat / Yenile</button>
+        </div>
+    </div>
+
+    <script>
+        function createBookRain() {
+            const container = document.getElementById('rainContainer');
+            const icons = ['📖', '📚', '📜', '📔', '📙', '📘'];
+            setInterval(() => {
+                const book = document.createElement('div');
+                book.className = 'book';
+                book.innerText = icons[Math.floor(Math.random() * icons.length)];
+                const startX = Math.random() * 100;
+                const size = Math.random() * 20 + 20;
+                const duration = Math.random() * 4 + 4;
+                book.style.left = startX + 'vw';
+                book.style.fontSize = size + 'px';
+                book.style.animationDuration = duration + 's';
+                container.appendChild(book);
+                setTimeout(() => { book.remove(); }, duration * 1000);
+            }, 300);
+        }
+        createBookRain();
+
+        let d = 0, wrong = 0, cur = 0, clock;
+        const questions = [
+            {q: "Cahit Sıtkı Tarancı'nın meşhur şiiri hangisidir?", a: ["Otuz Beş Yaş", "Mona Roza", "Han Duvarları", "Eylül"], c: 0},
+            {q: "Hasretinden Prangalar Eskittim kime aittir?", a: ["Sezai Karakoç", "Ahmed Arif", "Ziya Gökalp", "Esma Ocak"], c: 1},
+            {q: "Diyarbakır Ulu Cami kaçıncı Harem-i Şerif sayılır?", a: ["1.", "3.", "5.", "7."], c: 2},
+            {q: "Sosyolojinin kurucusu Diyarbakırlı yazar?", a: ["Ziya Gökalp", "Mehmed Uzun", "Cahit Sıtkı", "S. Nazif"], c: 0},
+            {q: "On Gözlü Köprü hangi nehir üzerindedir?", a: ["Fırat", "Aras", "Meriç", "Dicle"], c: 3},
+            {q: "Sezai Karakoç'un ünlü şiiri hangisidir?", a: ["Mona Roza", "Kaldırımlar", "Safahat", "Çile"], c: 0},
+            {q: "Ziya Gökalp hangi alanda tanınır?", a: ["Sosyoloji", "Tıp", "Mühendislik", "Astronomi"], c: 0},
+            {q: "Ahmed Arif nerelidir?", a: ["İstanbul", "Ankara", "Diyarbakır", "İzmir"], c: 2},
+            {q: "Diyarbakır Surları hangi malzemeden yapılmıştır?", a: ["Mermer", "Ahşap", "Bazalt taş", "Tuğla"], c: 2},
+            {q: "Hevsel Bahçeleri hangi nehir kenarındadır?", a: ["Fırat", "Dicle", "Kızılırmak", "Sakarya"], c: 1}
+        ];
+
+        function goTo(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            const vid = document.getElementById('x-video');
+            if(vid) vid.pause();
+            clearInterval(clock);
+        }
+
+        function showX(n, i, v, hayat, eser, siir) {
+            document.getElementById('x-name').innerText = n;
+            document.getElementById('x-img').src = i;
+            document.getElementById('x-video').src = v;
+            
+            document.getElementById('x-hayat').innerText = hayat;
+            document.getElementById('x-eser').innerText = eser;
+            document.getElementById('x-siir').innerText = siir;
+            
+            goTo('p-detail');
+        }
+
+        function startQuiz() {
+            d = 0; wrong = 0; cur = 0;
+            document.getElementById('timer').style.display = "block";
+            goTo('p-quiz');
+            renderQ();
+        }
+
+        function renderQ() {
+            clearInterval(clock);
+            if(cur >= questions.length) {
+                document.getElementById('q-text').innerText = "OYUN BİTTİ";
+                document.getElementById('q-area').innerHTML = `<div style="grid-column: span 2; font-size: 1.8rem;">✅ Doğru: ${d} <br><br> ❌ Yanlış: ${wrong}</div>`;
+                document.getElementById('timer').style.display = "none";
+                return;
+            }
+            let t = 15;
+            document.getElementById('timer').innerText = t;
+            let data = questions[cur];
+            document.getElementById('q-text').innerText = (cur+1) + ". " + data.q;
+            let area = document.getElementById('q-area');
+            area.innerHTML = "";
+            data.a.forEach((opt, idx) => {
+                let b = document.createElement('button');
+                b.className = "btn"; b.innerText = opt;
+                b.onclick = () => {
+                    if(idx == data.c) d++; else wrong++;
+                    cur++; renderQ();
+                };
+                area.appendChild(b);
+            });
+            clock = setInterval(() => {
+                t--; document.getElementById('timer').innerText = t;
+                if(t <= 0){ wrong++; cur++; renderQ(); }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
